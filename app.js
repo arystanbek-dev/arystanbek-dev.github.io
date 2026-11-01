@@ -10,7 +10,7 @@ const UI = {
     cta_wa: "WhatsApp-қа жазу", cta_tg: "Telegram-ға жазу", cta_channel: "Арна · @arystan_motion",
     hero_note: "Алдымен «төленбеген» деген жазуы бар нұсқаны көресіз, ұнаса төлейсіз, сосын таза файл.",
     works_title: "Жұмыстар", works_sub: "Видеоны басыңыз — дыбысымен ойнайды.",
-    sec_reels: "Reels және тік видео", sec_logo: "Логотип анимациясы", sec_motion: "Моушн және түсіндірме видео", sec_design: "Веб-дизайн", open_live: "Тірі бетті ашу",
+    sec_reels: "Reels және тік видео", sec_logo: "Логотип анимациясы", sec_motion: "Моушн және түсіндірме видео", sec_design: "Дизайн", open_live: "Тірі бетті ашу", open_case: "Кейсті ашу",
     prices_title: "Баға",
     p1_name: "Reels / эксперттік видео монтажы", p1_price: "3 000 ₸-ден",
     p1_text: "Instagram, TikTok, YouTube Shorts үшін: кесу, субтитр, музыка, эффект.",
@@ -40,7 +40,7 @@ const UI = {
     cta_wa: "Написать в WhatsApp", cta_tg: "Написать в Telegram", cta_channel: "Канал · @arystan_motion",
     hero_note: "Сначала вы видите версию с надписью «не оплачено», если нравится — оплачиваете и получаете чистый файл.",
     works_title: "Работы", works_sub: "Нажмите на видео — оно включится со звуком.",
-    sec_reels: "Reels и вертикальные видео", sec_logo: "Анимация логотипа", sec_motion: "Моушн и объясняющие видео", sec_design: "Веб-дизайн", open_live: "Открыть страницу",
+    sec_reels: "Reels и вертикальные видео", sec_logo: "Анимация логотипа", sec_motion: "Моушн и объясняющие видео", sec_design: "Дизайн", open_live: "Открыть страницу", open_case: "Открыть кейс",
     prices_title: "Цены",
     p1_name: "Монтаж reels / экспертных видео", p1_price: "от 3 000 ₸",
     p1_text: "Для Instagram, TikTok, YouTube Shorts: нарезка, субтитры, музыка, эффекты.",
@@ -70,7 +70,7 @@ const UI = {
     cta_wa: "Message on WhatsApp", cta_tg: "Message on Telegram", cta_channel: "Channel · @arystan_motion",
     hero_note: "You first see a version marked “unpaid”; if you like it, you pay and get the clean file.",
     works_title: "Work", works_sub: "Tap a video to play it with sound.",
-    sec_reels: "Reels and vertical video", sec_logo: "Logo animation", sec_motion: "Motion and explainer videos", sec_design: "Web design", open_live: "Open the live page",
+    sec_reels: "Reels and vertical video", sec_logo: "Logo animation", sec_motion: "Motion and explainer videos", sec_design: "Design", open_live: "Open the live page", open_case: "Open the case",
     prices_title: "Prices",
     p1_name: "Reels / talking-head video editing", p1_price: "from 3,000 ₸",
     p1_text: "For Instagram, TikTok, YouTube Shorts: cuts, subtitles, music, effects.",
@@ -152,6 +152,10 @@ const WORKS = [
     kk: ["Жаңа жылдық Taplink", "Дайын Taplink бетін жаңа жылға безендіру: құрылымы мен функциясы өзгермейді, стилі мен декоры жаңа. Бренд ойдан шығарылған."],
     ru: ["Новогодний Taplink", "Новогоднее оформление готового Taplink: структура и функции те же, меняются стиль и декор. Бренд придуман для примера."],
     en: ["New Year Taplink", "A ready Taplink page dressed for the New Year: same structure and functions, new style and decor. The brand is made up."] },
+  { id: "kebeje_logo", group: "design", link: "kebeje/", cta: "open_case",
+    kk: ["Kebeje логотипі", "Логотип дизайны идеядан дайын файлға дейін: үш эскиз, кіші өлшем сынағы, түс, жазу, SVG мен PNG. Бренд ойдан шығарылған."],
+    ru: ["Логотип Kebeje", "Дизайн логотипа от идеи до готового файла: три эскиза, проверка в малом размере, цвет, надпись, SVG и PNG. Бренд придуман для примера."],
+    en: ["Kebeje logo", "Logo design from the idea to the final file: three sketches, a small-size test, colour, lettering, SVG and PNG. The brand is made up."] },
 ];
 
 // Код жобалары: бұрынғы Telegraph портфолиосының 14 жобасы. Сандарын Freelance Ops репосындағы
@@ -273,8 +277,8 @@ function renderWorks() {
     cap.append(el("b", null, title), el("span", null, text));
     // a design work has a live page next to its video
     if (w.link) {
-      const a = el("a", null, UI[lang].open_live);
-      a.href = w.link; a.target = "_blank"; a.rel = "noopener";
+      const a = el("a", null, UI[lang][w.cta || "open_live"]);
+      a.href = `${w.link}?lang=${lang}`; a.target = "_blank"; a.rel = "noopener";
       cap.append(a);
     }
     fig.append(frame, cap);
