@@ -10,7 +10,7 @@ const UI = {
     cta_wa: "WhatsApp-қа жазу", cta_tg: "Telegram-ға жазу", cta_channel: "Арна · @arystan_motion",
     hero_note: "Алдымен «төленбеген» деген жазуы бар нұсқаны көресіз, ұнаса төлейсіз, сосын таза файл.",
     works_title: "Жұмыстар", works_sub: "Видеоны басыңыз — дыбысымен ойнайды.",
-    sec_reels: "Reels және тік видео", sec_logo: "Логотип анимациясы", sec_motion: "Моушн және түсіндірме видео", sec_design: "Дизайн", sec_film: "Деректі фильм және ұзын видео", open_live: "Тірі бетті ашу", open_case: "Кейсті ашу", watch_youtube: "YouTube-та көру",
+    sec_reels: "Reels және тік видео", sec_logo: "Логотип анимациясы", sec_motion: "Моушн және түсіндірме видео", sec_design: "Дизайн", sec_film: "Деректі фильм және ұзын видео", open_live: "Тірі бетті ашу", open_case: "Кейсті ашу", watch_youtube: "YouTube-та көру", theme_light: "Жарық режим", theme_dark: "Қараңғы режим",
     prices_title: "Баға",
     p1_name: "Reels / эксперттік видео монтажы", p1_price: "3 000 ₸-ден",
     p1_text: "Instagram, TikTok, YouTube Shorts үшін: кесу, субтитр, музыка, эффект.",
@@ -40,7 +40,7 @@ const UI = {
     cta_wa: "Написать в WhatsApp", cta_tg: "Написать в Telegram", cta_channel: "Канал · @arystan_motion",
     hero_note: "Сначала вы видите версию с надписью «не оплачено», если нравится — оплачиваете и получаете чистый файл.",
     works_title: "Работы", works_sub: "Нажмите на видео — оно включится со звуком.",
-    sec_reels: "Reels и вертикальные видео", sec_logo: "Анимация логотипа", sec_motion: "Моушн и объясняющие видео", sec_design: "Дизайн", sec_film: "Документальное кино и длинные видео", open_live: "Открыть страницу", open_case: "Открыть кейс", watch_youtube: "Смотреть на YouTube",
+    sec_reels: "Reels и вертикальные видео", sec_logo: "Анимация логотипа", sec_motion: "Моушн и объясняющие видео", sec_design: "Дизайн", sec_film: "Документальное кино и длинные видео", open_live: "Открыть страницу", open_case: "Открыть кейс", watch_youtube: "Смотреть на YouTube", theme_light: "Светлая тема", theme_dark: "Тёмная тема",
     prices_title: "Цены",
     p1_name: "Монтаж reels / экспертных видео", p1_price: "от 3 000 ₸",
     p1_text: "Для Instagram, TikTok, YouTube Shorts: нарезка, субтитры, музыка, эффекты.",
@@ -70,7 +70,7 @@ const UI = {
     cta_wa: "Message on WhatsApp", cta_tg: "Message on Telegram", cta_channel: "Channel · @arystan_motion",
     hero_note: "You first see a version marked “unpaid”; if you like it, you pay and get the clean file.",
     works_title: "Work", works_sub: "Tap a video to play it with sound.",
-    sec_reels: "Reels and vertical video", sec_logo: "Logo animation", sec_motion: "Motion and explainer videos", sec_design: "Design", sec_film: "Documentaries and long-form video", open_live: "Open the live page", open_case: "Open the case", watch_youtube: "Watch on YouTube",
+    sec_reels: "Reels and vertical video", sec_logo: "Logo animation", sec_motion: "Motion and explainer videos", sec_design: "Design", sec_film: "Documentaries and long-form video", open_live: "Open the live page", open_case: "Open the case", watch_youtube: "Watch on YouTube", theme_light: "Light mode", theme_dark: "Dark mode",
     prices_title: "Prices",
     p1_name: "Reels / talking-head video editing", p1_price: "from 3,000 ₸",
     p1_text: "For Instagram, TikTok, YouTube Shorts: cuts, subtitles, music, effects.",
@@ -335,9 +335,24 @@ function setLang(l, chosen = false) {
   });
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
   if (chosen) try { localStorage.setItem("lang_choice", l); } catch (e) { /* елемейміз */ }
+  showTheme();
   renderWorks();
   renderProjects();
 }
+
+// Тема: бастапқысын <head>-тегі скрипт қояды; батырма ауыстырады және таңдауды есте сақтайды.
+const themeButton = document.querySelector("[data-theme-toggle]");
+function showTheme() {
+  const light = document.documentElement.dataset.theme === "light";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f5f6f2" : "#0b0d0c");
+  if (themeButton) themeButton.setAttribute("aria-label", UI[lang][light ? "theme_dark" : "theme_light"]);
+}
+themeButton?.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("theme_choice", next); } catch (e) { /* елемейміз */ }
+  showTheme();
+});
 
 document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
 setLang(pickLang());
