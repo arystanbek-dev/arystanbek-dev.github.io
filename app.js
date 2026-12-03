@@ -10,7 +10,7 @@ const UI = {
     cta_wa: "WhatsApp-қа жазу", cta_tg: "Telegram-ға жазу", cta_channel: "Арна · @arystan_motion",
     hero_note: "Алдымен «төленбеген» деген жазуы бар нұсқаны көресіз, ұнаса төлейсіз, сосын таза файл.",
     works_title: "Жұмыстар", works_sub: "Видеоны басыңыз — дыбысымен ойнайды.",
-    sec_reels: "Reels және тік видео", sec_logo: "Логотип анимациясы", sec_motion: "Моушн және түсіндірме видео", sec_design: "Дизайн", open_live: "Тірі бетті ашу", open_case: "Кейсті ашу",
+    sec_reels: "Reels және тік видео", sec_logo: "Логотип анимациясы", sec_motion: "Моушн және түсіндірме видео", sec_design: "Дизайн", sec_film: "Деректі фильм және ұзын видео", open_live: "Тірі бетті ашу", open_case: "Кейсті ашу", watch_youtube: "YouTube-та көру",
     prices_title: "Баға",
     p1_name: "Reels / эксперттік видео монтажы", p1_price: "3 000 ₸-ден",
     p1_text: "Instagram, TikTok, YouTube Shorts үшін: кесу, субтитр, музыка, эффект.",
@@ -40,7 +40,7 @@ const UI = {
     cta_wa: "Написать в WhatsApp", cta_tg: "Написать в Telegram", cta_channel: "Канал · @arystan_motion",
     hero_note: "Сначала вы видите версию с надписью «не оплачено», если нравится — оплачиваете и получаете чистый файл.",
     works_title: "Работы", works_sub: "Нажмите на видео — оно включится со звуком.",
-    sec_reels: "Reels и вертикальные видео", sec_logo: "Анимация логотипа", sec_motion: "Моушн и объясняющие видео", sec_design: "Дизайн", open_live: "Открыть страницу", open_case: "Открыть кейс",
+    sec_reels: "Reels и вертикальные видео", sec_logo: "Анимация логотипа", sec_motion: "Моушн и объясняющие видео", sec_design: "Дизайн", sec_film: "Документальное кино и длинные видео", open_live: "Открыть страницу", open_case: "Открыть кейс", watch_youtube: "Смотреть на YouTube",
     prices_title: "Цены",
     p1_name: "Монтаж reels / экспертных видео", p1_price: "от 3 000 ₸",
     p1_text: "Для Instagram, TikTok, YouTube Shorts: нарезка, субтитры, музыка, эффекты.",
@@ -70,7 +70,7 @@ const UI = {
     cta_wa: "Message on WhatsApp", cta_tg: "Message on Telegram", cta_channel: "Channel · @arystan_motion",
     hero_note: "You first see a version marked “unpaid”; if you like it, you pay and get the clean file.",
     works_title: "Work", works_sub: "Tap a video to play it with sound.",
-    sec_reels: "Reels and vertical video", sec_logo: "Logo animation", sec_motion: "Motion and explainer videos", sec_design: "Design", open_live: "Open the live page", open_case: "Open the case",
+    sec_reels: "Reels and vertical video", sec_logo: "Logo animation", sec_motion: "Motion and explainer videos", sec_design: "Design", sec_film: "Documentaries and long-form video", open_live: "Open the live page", open_case: "Open the case", watch_youtube: "Watch on YouTube",
     prices_title: "Prices",
     p1_name: "Reels / talking-head video editing", p1_price: "from 3,000 ₸",
     p1_text: "For Instagram, TikTok, YouTube Shorts: cuts, subtitles, music, effects.",
@@ -148,6 +148,15 @@ const WORKS = [
     kk: ["The 2.5 MB problem", "Windows тазалау жобасының видеосы. Бірде-бір сан ойдан алынбаған."],
     ru: ["The 2.5 MB problem", "Видео о проекте очистки Windows. Ни одной выдуманной цифры."],
     en: ["The 2.5 MB problem", "A video about a Windows cleanup case. Every number is real."] },
+  { id: "kokzhailau_intro", group: "motion",
+    kk: ["Ғарыштан Көкжайлауға — интро", "Деректі фильмнің интросы: камера ғарыштан Қазақстанға, одан Іле Алатауына үзіліссіз түседі, жазулар жердегі өз орнына бекітілген. Google Earth Studio мен Python."],
+    ru: ["Из космоса на Кокжайлау — интро", "Интро документального фильма: камера без склеек опускается из космоса к Казахстану и Заилийскому Алатау, подписи привязаны к местам на земле. Google Earth Studio и Python."],
+    en: ["From space to Kokzhailau — intro", "A documentary intro: one continuous camera move from space down to Kazakhstan and the Trans-Ili Alatau, with labels pinned to the ground. Google Earth Studio and Python."] },
+  // Фильм сайтқа сыймайды (14 мин): мұқабасы — Clients/Studio/Thumbnail.jpg, басқанда YouTube ойнатқышы ашылады.
+  { id: "kokzhailau_film", group: "film", youtube: "BH8OyvxYnd8", link: "https://youtu.be/BH8OyvxYnd8", cta: "watch_youtube",
+    kk: ["Көкжайлау — Алматының жаңа тынысы", "Іле Алатауындағы Көкжайлау мен Almaty Superski жобасы туралы 14 минуттық деректі фильм: ғалымдар, сарапшылар мен қоғам қайраткерлерінің сұхбаты, диктор мәтіні, ағылшынша субтитр. Түсірілімі, монтажы және ғарыштан басталатын интросы — өзімдікі."],
+    ru: ["Кокжайлау — новое дыхание Алматы", "Документальный фильм на 14 минут о Кокжайлау и проекте Almaty Superski в Заилийском Алатау: интервью учёных, экспертов и общественных деятелей, дикторский текст, английские субтитры. Съёмка, монтаж и интро из космоса — мои."],
+    en: ["Kokzhailau — Almaty’s new breath", "A 14-minute documentary about Kokzhailau and the Almaty Superski project in the Trans-Ili Alatau: interviews with scientists, experts and public figures, voice-over and English subtitles. Filming, editing and the intro from space are mine."] },
   { id: "taplink_ny", group: "design", link: "taplink/",
     kk: ["Жаңа жылдық Taplink", "Дайын Taplink бетін жаңа жылға безендіру: құрылымы мен функциясы өзгермейді, стилі мен декоры жаңа. Бренд ойдан шығарылған."],
     ru: ["Новогодний Taplink", "Новогоднее оформление готового Taplink: структура и функции те же, меняются стиль и декор. Бренд придуман для примера."],
@@ -241,8 +250,19 @@ function el(tag, cls, text) {
   return e;
 }
 
-function play(frame, id) {
-  if (frame.querySelector("video")) return;
+function play(frame, id, youtube) {
+  if (frame.querySelector("video, iframe")) return;
+  if (youtube) {
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0`;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.title = frame.getAttribute("aria-label");
+    document.querySelectorAll(".work video").forEach((o) => o.pause());
+    frame.replaceChildren(f);
+    frame.style.cursor = "default";
+    return;
+  }
   const v = document.createElement("video");
   v.src = `media/${id}.mp4`;
   v.poster = `media/${id}.jpg`;
@@ -271,14 +291,14 @@ function renderWorks() {
     img.alt = title;
     img.loading = "lazy";
     frame.append(img, el("span", "play"));
-    frame.addEventListener("click", () => play(frame, w.id));
-    frame.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(frame, w.id); } });
+    frame.addEventListener("click", () => play(frame, w.id, w.youtube));
+    frame.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(frame, w.id, w.youtube); } });
     const cap = el("figcaption");
     cap.append(el("b", null, title), el("span", null, text));
-    // a design work has a live page next to its video
+    // a design work has a live page next to its video; a film links out to YouTube
     if (w.link) {
       const a = el("a", null, UI[lang][w.cta || "open_live"]);
-      a.href = `${w.link}?lang=${lang}`; a.target = "_blank"; a.rel = "noopener";
+      a.href = w.link.startsWith("http") ? w.link : `${w.link}?lang=${lang}`; a.target = "_blank"; a.rel = "noopener";
       cap.append(a);
     }
     fig.append(frame, cap);
