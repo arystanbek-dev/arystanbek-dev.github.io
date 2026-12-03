@@ -80,6 +80,8 @@ h3 { font-size: 20px; margin: 36px 0 14px; }
 .grid { display: grid; gap: 14px; }
 .grid-v { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
 .grid-h { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+/* Фильм бөлімі: фильм мен интросы қатар, беттің енін толық алады (телефонда — бір баған, төмендегі @media) */
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
 .work { margin: 0; }
 .work .frame {
   position: relative; overflow: hidden; border-radius: var(--radius);
@@ -103,7 +105,7 @@ h3 { font-size: 20px; margin: 36px 0 14px; }
 .work figcaption { padding: 10px 2px 0; }
 .work b { display: block; }
 .work span { color: var(--muted); font-size: 14px; }
-.work figcaption a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; }
+.work figcaption a { display: block; width: fit-content; margin-top: 6px; font-size: 14px; font-weight: 600; }
 
 /* Баға */
 .prices { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 24px; }
