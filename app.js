@@ -236,11 +236,13 @@ function pickLang() {
   const asked = new URLSearchParams(location.search).get("lang");
   if (LANGS.includes(asked)) return asked;
   try {
-    const saved = localStorage.getItem("lang");
+    // Тек адам өзі батырмамен таңдаған тіл. Бұрынғы "lang" кілтін бет өзі жазатын
+    // (браузер тілі орысша болса — ru), сондықтан ол оқылмайды.
+    const saved = localStorage.getItem("lang_choice");
     if (LANGS.includes(saved)) return saved;
   } catch (e) { /* жеке терезеде localStorage болмауы мүмкін */ }
-  // Клиенттердің көбі — Қазақстан: әдепкі қазақша, орысша браузерге орысша.
-  return (navigator.language || "").startsWith("ru") ? "ru" : "kk";
+  // Әдепкі — қазақша, браузер тілі қаралмайды (пайдаланушы, 2026-12-03).
+  return "kk";
 }
 
 function el(tag, cls, text) {
@@ -323,7 +325,7 @@ function renderProjects() {
   }
 }
 
-function setLang(l) {
+function setLang(l, chosen = false) {
   lang = l;
   document.documentElement.lang = l;
   document.title = UI[l].page_title;
@@ -332,10 +334,10 @@ function setLang(l) {
     if (t != null) n.textContent = t;
   });
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
-  try { localStorage.setItem("lang", l); } catch (e) { /* елемейміз */ }
+  if (chosen) try { localStorage.setItem("lang_choice", l); } catch (e) { /* елемейміз */ }
   renderWorks();
   renderProjects();
 }
 
-document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
 setLang(pickLang());

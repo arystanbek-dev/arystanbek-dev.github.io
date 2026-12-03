@@ -170,7 +170,7 @@ const TEXT = {"kk": {"title": "Kebeje: логотип дизайны", "lead": "
 const pick = () => {
   const q = new URLSearchParams(location.search).get("lang");
   if (TEXT[q]) return q;
-  return (navigator.language || "").startsWith("ru") ? "ru" : (navigator.language || "").startsWith("en") ? "en" : "kk";
+  return "kk";   // әдепкі — қазақша, браузер тілі қаралмайды (2026-12-03)
 };
 function setLang(l) {
   document.documentElement.lang = l;
